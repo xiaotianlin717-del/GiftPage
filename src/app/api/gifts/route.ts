@@ -1,3 +1,4 @@
+import { readGiftJson } from "@/server/gifts/request-body";
 import { createGiftDraft } from "@/lib/templates";
 import { createGiftInputSchema, giftContentSchema, toGiftContent } from "@/server/gifts/model";
 import { endpointError, requireOwner, requireSameOrigin } from "@/server/gifts/api";
@@ -18,7 +19,7 @@ export async function POST(request: Request) {
   try {
     requireSameOrigin(request);
     const ownerId = await requireOwner(request);
-    const body: unknown = await request.json();
+    const body: unknown = await readGiftJson(request);
     const { templateId, content } = createGiftInputSchema.parse(body);
     const draft = createGiftDraft(templateId);
     const initialContent = content

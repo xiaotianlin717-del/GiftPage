@@ -1,10 +1,10 @@
 # GiftPage project status
 
-**Version:** 0.2.0 local persistence and sharing prototype  
-**Current stage:** Core draft → publish → recipient link  
-**Status updated:** 2026-12-17  
-**Production deployment:** None; local production build at `http://127.0.0.1:3017`  
-**Supabase credentials detected:** No  
+**Version:** 0.2.0 local persistence and sharing prototype
+**Current stage:** Core draft → publish → recipient link
+**Status updated:** 2026-12-17
+**Production deployment:** None; local production build at `http://127.0.0.1:3017`
+**Supabase credentials detected:** No
 **Default adapter:** `LocalDevelopmentRepository` (`data/`, local development only)
 
 ## V0.1 audit
@@ -82,3 +82,11 @@ No Supabase connection, RLS execution, real mobile device, physical QR scan, ext
 ## Next milestone
 
 Select an operating/auth model, configure an isolated Supabase project and private bucket, apply the migration, map authenticated creator IDs, run cross-owner RLS/integration tests, implement crop UI and scheduled/password access if required, and complete production backup/deletion/privacy review before external exposure.
+
+## 2026-12-18 release audit
+
+- 20 unit tests, 46 live HTTP checks, lint, generated route typecheck and build passed.
+- Official npm audits of all and production dependencies: zero known vulnerabilities reported.
+- Browser re-run blocked by Chromium download HTTP 403.
+- Owner authorized LT-12345/GiftPage (private first) and MIT; GitHub sign-in pending, CSDN publication and real cloud deployment pending.
+- See docs/reports/RELEASE_AUDIT.md.

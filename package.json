@@ -7,9 +7,10 @@
   },
   "scripts": {
     "dev": "next dev",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:http": "node scripts/http-smoke.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint ."

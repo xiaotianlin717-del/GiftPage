@@ -51,8 +51,10 @@ npm run dev -- --port 3017
 npm run lint
 npm run typecheck
 npm test
+npx playwright install chromium
 npm run test:e2e
 npm run build
+npm run test:http
 npm start
 ```
 
@@ -102,3 +104,11 @@ The local adapter stores `data/gifts.json`, a session signing key, and normalize
 - Legal/operator, privacy, copyright, and data-residency review remains necessary before a commercial launch.
 
 Never use private content in the demo service. See [SECURITY.md](SECURITY.md), [PROJECT_STATUS.md](PROJECT_STATUS.md), and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+## Release validation (2026-12-18)
+
+V0.2 milestone (package version 0.1.0). The release audit checked Node.js 24.24.0 and npm 11.21.3 on Linux: lint, generated route types and TypeScript, 20 unit tests, production build and 46 live HTTP checks passed. Full and production npm audits against the official registry each reported zero known vulnerabilities at the time of the scan. The Windows browser workflow must be re-run when Chromium is available. See [release audit](docs/reports/RELEASE_AUDIT.md) and [asset/license inventory](docs/asset-licenses.md). Public website and cloud integration are pending.
+
+## License
+
+Original GiftPage contributions are available under [MIT](LICENSE). Third-party assets and dependencies remain under their respective licenses; see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

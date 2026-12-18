@@ -1,3 +1,4 @@
+import { readGiftJson } from "@/server/gifts/request-body";
 import { endpointError, requireOwner, requireSameOrigin, validateUuid } from "@/server/gifts/api";
 import { getGiftRepository } from "@/server/gifts";
 import { jsonSuccess } from "@/server/gifts/http";
@@ -10,7 +11,7 @@ export async function POST(request: Request, context: RouteContext) {
     const ownerId = await requireOwner(request);
     const { id: rawId } = await context.params;
     const id = validateUuid(rawId);
-    const input = saveGiftInputSchema.parse(await request.json());
+    const input = saveGiftInputSchema.parse(await readGiftJson(request));
     const gift = await getGiftRepository().saveDraft(
       ownerId,
       id,

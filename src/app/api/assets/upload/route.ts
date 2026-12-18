@@ -1,3 +1,4 @@
+import { readUploadForm } from "@/server/gifts/request-body";
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 import { endpointError, requireOwner, requireSameOrigin, validateUuid } from "@/server/gifts/api";
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
       throw new GiftServiceError("FILE_TOO_LARGE", "Image must be 10 MB or smaller.", 413);
     }
 
-    const formData = await request.formData();
+    const formData = await readUploadForm(request, maxBytes + 128 * 1024);
     const file = formData.get("file");
     const giftIdValue = formData.get("giftId");
     if (!(file instanceof File) || typeof giftIdValue !== "string") {

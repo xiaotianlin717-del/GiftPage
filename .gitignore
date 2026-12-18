@@ -43,3 +43,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local private backups and secrets
+*.key
+*.pfx
+*.p12
+*.log
+*.bak
+*.zip
+*.7z
+Thumbs.db

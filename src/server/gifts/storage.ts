@@ -1,3 +1,4 @@
+import { getStorageMode } from "./config";
 import { getLocalAssetPath, removeLocalAsset, writeLocalAsset } from "./local-repository";
 import { GiftServiceError } from "./errors";
 
@@ -16,7 +17,7 @@ function supabaseCredentials() {
 }
 
 export async function saveAsset(storageKey: string, bytes: Buffer) {
-  if ((process.env.GIFTPAGE_REPOSITORY ?? "local") === "local") {
+  if (getStorageMode() === "local") {
     await writeLocalAsset(storageKey, bytes);
     return;
   }
@@ -41,7 +42,7 @@ export async function saveAsset(storageKey: string, bytes: Buffer) {
 }
 
 export async function readAsset(storageKey: string) {
-  if ((process.env.GIFTPAGE_REPOSITORY ?? "local") === "local") {
+  if (getStorageMode() === "local") {
     const file = await import("node:fs/promises");
     try {
       return await file.readFile(getLocalAssetPath(storageKey));
@@ -67,7 +68,7 @@ export async function readAsset(storageKey: string) {
 }
 
 export async function removeAsset(storageKey: string) {
-  if ((process.env.GIFTPAGE_REPOSITORY ?? "local") === "local") {
+  if (getStorageMode() === "local") {
     await removeLocalAsset(storageKey);
     return;
   }

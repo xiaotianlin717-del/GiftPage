@@ -36,3 +36,7 @@ Real payment, AI transfer, and production deployment are disabled/not configured
 ## Reporting
 
 No production endpoint or customer dataset is part of this workspace. Report future deployment concerns to the verified service operator contact before public disclosure.
+
+## Release hardening (2026-12-18)
+
+JSON mutations are bounded to 32 KiB during streaming reads; multipart requests are bounded to 10 MiB plus 128 KiB, including multipart overhead. Storage and repository use the same configuration selection. The current safeguards remain a local prototype security baseline; gateway-level request limits, distributed abuse controls, production authentication and verified cloud access are required for public operation.
